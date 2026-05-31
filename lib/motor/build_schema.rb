@@ -43,7 +43,7 @@ module Motor
       ].freeze
     end
 
-    SEARCHABLE_COLUMN_TYPES = %i[citext text string bitstring].freeze
+    SEARCHABLE_COLUMN_TYPES = %i[citext text string bitstring inet cidr macaddr macaddr8].freeze
 
     DEFAULT_TYPE = 'default'
     DEFAULT_ICON = 'database'
