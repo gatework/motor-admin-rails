@@ -237,10 +237,15 @@ module Motor
       # @param variables_hash [Hash]
       # @return [Hash]
       def merge_variable_default_values(variable_configs, variables_hash)
-        variable_configs.each_with_object(variables_hash.slice(*RESERVED_VARIABLES)) do |variable, acc|
-          next if RESERVED_VARIABLES.include?(variable[:name])
+        variable_configs.each_with_object(variables_hash.slice(*RESERVED_VARIABLES).dup) do |variable, acc|
+          variable_name = variable[:name].to_s
+          next if RESERVED_VARIABLES.include?(variable_name)
 
-          acc[variable[:name]] ||= variables_hash[variable[:name]] || variable[:default_value]
+          acc[variable_name] = if variables_hash.key?(variable_name)
+                                 variables_hash[variable_name]
+                               else
+                                 variable[:default_value]
+                               end
         end
       end
 
